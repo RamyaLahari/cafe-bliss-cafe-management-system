@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Management | Cafe Bliss</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="orders-page">
+
+    <header class="orders-header">
+
+        <div>
+            <h2>☕ Cafe Bliss</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <div class="orders-header-links">
+            <a href="/dashboard">← Dashboard</a>
+            <a href="/menu">Menu Management</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </header>
+
+
+    <main class="orders-container">
+
+        <div class="orders-title">
+            <div>
+                <h1>Order Management</h1>
+                <p>View and manage all customer orders.</p>
+            </div>
+
+            <div class="orders-count">
+                <span>Total Orders</span>
+                <strong>{{ orders|length }}</strong>
+            </div>
+        </div>
+
+
+        <section class="orders-table-section">
+
+            <div class="orders-section-heading">
+                <h2>All Orders</h2>
+                <span>Latest orders appear first</span>
+            </div>
+
+
+            <div class="orders-table-wrapper">
+
+                <table class="orders-table">
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Order Date</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for order in orders %}
+
+                        <tr>
+
+                            <td>#{{ order.order_id }}</td>
+
+                            <td>
+                                {{ order.customer_name or 'Guest' }}
+                            </td>
+
+                            <td>
+                                {{ order.order_date.strftime('%d %b %Y, %I:%M %p') if order.order_date else '-' }}
+                            </td>
+
+                            <td class="order-amount">
+                                ₹{{ "%.2f"|format((order.total_amount or 0)|float) }}
+                            </td>
+
+                            <td>
+                                <span class="order-status
+                                    {{ order.status|lower }}">
+                                    {{ order.status }}
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <form method="POST"
+                                action="{{ url_for('update_order_status', order_id=order.order_id) }}"
+                                class="status-form">
+
+                                    <select name="status">
+                                        <option value="Pending"
+                                            {% if order.status == 'Pending' %}selected{% endif %}>
+                                            Pending
+                                        </option>
+
+                                        <option value="Preparing"
+                                            {% if order.status == 'Preparing' %}selected{% endif %}>
+                                            Preparing
+                                        </option>
+
+                                        <option value="Completed"
+                                            {% if order.status == 'Completed' %}selected{% endif %}>
+                                            Completed
+                                        </option>
+
+                                        <option value="Cancelled"
+                                            {% if order.status == 'Cancelled' %}selected{% endif %}>
+                                            Cancelled
+                                        </option>
+                                    </select>
+
+                                    <button type="submit">
+                                        Save
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6" class="no-orders">
+                                <div>🛍️</div>
+                                <h3>No Orders Yet</h3>
+                                <p>Customer orders will appear here.</p>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

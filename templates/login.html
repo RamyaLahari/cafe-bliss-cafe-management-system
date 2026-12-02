@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Cafe Bliss</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <div class="login-wrapper">
+
+        <div class="login-brand">
+            <div class="coffee-logo">☕</div>
+            <h1>Cafe Bliss</h1>
+            <h2>Welcome Back!</h2>
+            <p>
+                Manage your cafe, track orders and serve
+                happiness, one cup at a time.
+            </p>
+            <span>Fresh Coffee. Happy Moments.</span>
+        </div>
+
+        <div class="login-card">
+
+            <h2>Admin Login</h2>
+            <p class="login-subtitle">
+                Sign in to access your dashboard
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <p class="error-message">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <label>Username</label>
+                <input type="text" name="username"
+                       placeholder="Enter your username" required>
+
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Enter your password" required>
+
+                <button type="submit">Sign In →</button>
+
+            </form>
+
+            <a href="/" class="back-home">← Back to Home</a>
+
+            <div class="login-footer">
+                © 2026 Cafe Bliss. All rights reserved.
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

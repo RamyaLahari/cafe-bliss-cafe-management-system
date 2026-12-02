@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Cafe Bliss</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="cart-page">
+
+    <nav class="customer-navbar">
+        <a href="/" class="customer-logo">☕ Cafe Bliss</a>
+        <div class="customer-nav-links">
+            <a href="/">Home</a>
+            <a href="/customer-menu">Our Menu</a>
+            <a href="/cart">🛒 My Cart</a>
+        </div>
+    </nav>
+
+    <main class="checkout-container">
+
+        <div class="cart-heading">
+            <h1>Checkout</h1>
+            <p>Just a few details before your order is confirmed.</p>
+        </div>
+
+        <div class="checkout-layout">
+
+            <section class="checkout-form-card">
+
+                <h2>Customer Details</h2>
+
+                {% with messages = get_flashed_messages() %}
+                    {% for message in messages %}
+                        <p class="checkout-error">{{ message }}</p>
+                    {% endfor %}
+                {% endwith %}
+
+                <form method="POST">
+
+                    <label for="customer_name">Full Name</label>
+                    <input
+                        type="text"
+                        id="customer_name"
+                        name="customer_name"
+                        placeholder="Enter your name"
+                        maxlength="100"
+                        required>
+
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        maxlength="15"
+                        required>
+
+                    <label for="order_type">Order Type</label>
+                    <select id="order_type" name="order_type" required>
+                        <option value="">Select order type</option>
+                        <option value="Dine-in">Dine-in</option>
+                        <option value="Takeaway">Takeaway</option>
+                    </select>
+
+                    <button type="submit" class="place-order-btn">
+                        Place Order →
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <aside class="checkout-summary">
+
+                <h2>Your Order</h2>
+
+                {% for item in items %}
+
+                <div class="checkout-item">
+                    <div>
+                        <strong>{{ item.item_name }}</strong>
+                        <p>Quantity: {{ item.quantity }}</p>
+                    </div>
+
+                    <strong>
+                        ₹{{ "%.2f"|format(item.subtotal) }}
+                    </strong>
+                </div>
+
+                {% endfor %}
+
+                <hr>
+
+                <div class="checkout-total">
+                    <span>Total Amount</span>
+                    <strong>
+                        ₹{{ "%.2f"|format(grand_total) }}
+                    </strong>
+                </div>
+
+                <p class="checkout-note">
+                    Your order will be confirmed after you click
+                    Place Order.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="customer-footer">
+        <h2>☕ Cafe Bliss</h2>
+        <p>Fresh Coffee. Delicious Food. Happy Moments.</p>
+        <p>© 2026 Cafe Bliss. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

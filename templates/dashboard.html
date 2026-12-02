@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Cafe Bliss</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <aside class="sidebar">
+        <h2>☕ Cafe Bliss</h2>
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <a href="/dashboard" class="active">▦ Dashboard</a>
+        <a href="/menu">☕ Menu Management</a>
+        <a href="/orders">🛍 Orders</a>
+         
+        <div class="sidebar-bottom">
+            <a href="/logout">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's what's happening at your cafe.</p>
+            </div>
+
+            <div class="admin-profile">
+                <span>👤</span>
+                <div>
+                    <strong>{{ session['admin'] }}</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-welcome">
+            <div>
+                <h2>Welcome to Cafe Bliss! ☕</h2>
+                <p>Manage your cafe operations from one place.</p>
+            </div>
+        </section>
+
+        <h2 class="section-heading">Overview</h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>☕</span>
+                <p>Total Menu Items</p>
+                <h2>{{ total_menu }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>👥</span>
+                <p>Total Customers</p>
+                <h2>{{ total_customers }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>🛍</span>
+                <p>Total Orders</p>
+                <h2>{{ total_orders }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>💰</span>
+                <p>Total Revenue</p>
+                <h2>₹{{ total_revenue }}</h2>
+            </div>
+
+        </section>
+
+        <h2 class="section-heading">Quick Management</h2>
+
+        <section class="management-grid">
+
+            <a href="/menu" class="management-card"></a>
+                <span>☕</span>
+                <h3>Menu Management</h3>
+                <p>Add, update and manage cafe menu items.</p>
+            </a>
+
+            <a href="/orders" class="management-card">
+    <span>🛍</span>
+    <h3>Order Management</h3>
+    <p>View and manage customer orders.</p>
+</a>
+                
+
+             
+
+             
+
+        </section>
+
+    </main>
+
+</body>
+</html>

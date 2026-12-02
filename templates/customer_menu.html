@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Menu | Cafe Bliss</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="customer-menu-page">
+
+    <!-- NAVBAR -->
+    <nav class="customer-navbar">
+
+        <a href="/" class="customer-logo">☕ Cafe Bliss</a>
+
+        <div class="customer-nav-links">
+            <a href="/">Home</a>
+            <a href="/customer-menu">Our Menu</a>
+
+            <a href="/cart" class="cart-link">
+                🛒 My Cart
+                <span>{{ cart_count }}</span>
+            </a>
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="customer-menu-hero">
+
+        <span>WELCOME TO CAFE BLISS</span>
+
+        <h1>Discover Our Delicious Menu</h1>
+
+        <p>
+            Freshly prepared food, delicious desserts
+            and your favourite beverages.
+        </p>
+
+    </section>
+
+
+    <!-- MENU CONTENT -->
+    <main class="customer-menu-container">
+
+        <div class="customer-menu-heading">
+            <div>
+                <h2>Explore Our Menu</h2>
+                <p>Choose your favourites and add them to your cart.</p>
+            </div>
+        </div>
+
+
+        <!-- CATEGORY FILTERS -->
+        <div class="customer-category-filters">
+
+            <a href="{{ url_for('customer_menu', category='All') }}"
+               class="{% if selected_category == 'All' %}active{% endif %}">
+                All Items
+            </a>
+
+            <a href="{{ url_for('customer_menu', category='Coffee') }}"
+               class="{% if selected_category == 'Coffee' %}active{% endif %}">
+                ☕ Coffee
+            </a>
+
+            <a href="{{ url_for('customer_menu', category='Desserts') }}"
+               class="{% if selected_category == 'Desserts' %}active{% endif %}">
+                🍰 Desserts
+            </a>
+
+            <a href="{{ url_for('customer_menu', category='Drinks') }}"
+               class="{% if selected_category == 'Drinks' %}active{% endif %}">
+                🥤 Drinks
+            </a>
+
+            <a href="{{ url_for('customer_menu', category='Juices') }}"
+               class="{% if selected_category == 'Juices' %}active{% endif %}">
+                🧃 Juices
+            </a>
+
+            <a href="{{ url_for('customer_menu', category='Food') }}"
+               class="{% if selected_category == 'Food' %}active{% endif %}">
+                🍔 Food
+            </a>
+
+        </div>
+
+
+        <!-- CUSTOMER MENU CARDS -->
+        <section class="customer-menu-grid">
+
+            {% for item in menu_items %}
+
+            <div class="customer-menu-card">
+
+                <div class="customer-food-image">
+
+                    {% if item.image_filename %}
+
+                        <img
+                        src="{{ url_for('static', filename='images/menu/' + item.image_filename) }}"
+                        alt="{{ item.item_name }}">
+
+                    {% else %}
+
+                        {% if item.category == 'Coffee' %}
+                            ☕
+                        {% elif item.category == 'Desserts' %}
+                            🍰
+                        {% elif item.category == 'Drinks' %}
+                            🥤
+                        {% elif item.category == 'Juices' %}
+                            🧃
+                        {% else %}
+                            🍔
+                        {% endif %}
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="customer-food-details">
+
+                    <span class="customer-food-category">
+                        {{ item.category }}
+                    </span>
+
+                    <h3>{{ item.item_name }}</h3>
+
+                    <p>
+                        {{ item.description or 'Freshly prepared with care at Cafe Bliss.' }}
+                    </p>
+
+                    <div class="customer-food-bottom">
+
+                        <strong>
+                            ₹{{ "%.2f"|format(item.price|float) }}
+                        </strong>
+
+                        <form method="POST"
+                        action="{{ url_for('add_to_cart', item_id=item.item_id) }}">
+
+                            <button type="submit">
+                                + Add to Cart
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="customer-empty-menu">
+                <h2>No items available</h2>
+                <p>Please check another category.</p>
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="customer-footer">
+        <h2>☕ Cafe Bliss</h2>
+        <p>Fresh Coffee. Delicious Food. Happy Moments.</p>
+        <p>© 2026 Cafe Bliss. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

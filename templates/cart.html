@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Cart | Cafe Bliss</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="cart-page">
+
+    <!-- NAVBAR -->
+    <nav class="customer-navbar">
+
+        <a href="/" class="customer-logo">☕ Cafe Bliss</a>
+
+        <div class="customer-nav-links">
+            <a href="/">Home</a>
+            <a href="/customer-menu">Our Menu</a>
+            <a href="/cart" class="cart-link">🛒 My Cart</a>
+        </div>
+
+    </nav>
+
+
+    <!-- CART CONTENT -->
+    <main class="cart-container">
+
+        <div class="cart-heading">
+            <h1>My Shopping Cart 🛒</h1>
+            <p>Review your delicious selections before checkout.</p>
+        </div>
+
+
+        {% if items %}
+
+        <div class="cart-layout">
+
+            <!-- CART ITEMS -->
+            <section class="cart-items-section">
+
+                {% for item in items %}
+
+                <div class="cart-item">
+
+                    <div class="cart-item-image">
+
+                        {% if item.image_filename %}
+                            <img
+                            src="{{ url_for('static', filename='images/menu/' + item.image_filename) }}"
+                            alt="{{ item.item_name }}">
+                        {% else %}
+                            {% if item.category == 'Coffee' %}
+                                ☕
+                            {% elif item.category == 'Desserts' %}
+                                🍰
+                            {% elif item.category == 'Drinks' %}
+                                🥤
+                            {% elif item.category == 'Juices' %}
+                                🧃
+                            {% else %}
+                                🍔
+                            {% endif %}
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="cart-item-details">
+
+                        <span>{{ item.category }}</span>
+
+                        <h3>{{ item.item_name }}</h3>
+
+                        <p>
+                            ₹{{ "%.2f"|format(item.price|float) }}
+                            each
+                        </p>
+
+                        <div class="cart-quantity-controls">
+
+                            <form method="POST"
+                            action="{{ url_for('update_cart', item_id=item.item_id) }}">
+
+                                <button name="action" value="decrease"
+                                        type="submit">−</button>
+
+                            </form>
+
+                            <strong>{{ item.quantity }}</strong>
+
+                            <form method="POST"
+                            action="{{ url_for('update_cart', item_id=item.item_id) }}">
+
+                                <button name="action" value="increase"
+                                        type="submit">+</button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="cart-item-right">
+
+                        <strong>
+                            ₹{{ "%.2f"|format(item.subtotal) }}
+                        </strong>
+
+                        <form method="POST"
+                        action="{{ url_for('update_cart', item_id=item.item_id) }}">
+
+                            <button type="submit" name="action"
+                                    value="remove" class="remove-cart-item">
+                                Remove
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+                <a href="/customer-menu" class="continue-shopping">
+                    ← Continue Shopping
+                </a>
+
+            </section>
+
+
+            <!-- ORDER SUMMARY -->
+            <aside class="cart-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Items</span>
+                    <strong>{{ items|length }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong>
+                        ₹{{ "%.2f"|format(grand_total) }}
+                    </strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <strong>₹0.00</strong>
+                </div>
+
+                <hr>
+
+                <div class="summary-total">
+                    <span>Total Amount</span>
+                    <strong>
+                        ₹{{ "%.2f"|format(grand_total) }}
+                    </strong>
+                </div>
+
+                <a href="/checkout" class="checkout-btn">
+                    Proceed to Checkout →
+                </a>
+
+                <p class="cart-note">
+                    Thank you for choosing Cafe Bliss!
+                </p>
+
+            </aside>
+
+        </div>
+
+        {% else %}
+
+        <!-- EMPTY CART -->
+        <div class="empty-cart">
+
+            <div>🛒</div>
+
+            <h2>Your Cart is Empty</h2>
+
+            <p>
+                Looks like you haven't added anything delicious yet.
+            </p>
+
+            <a href="/customer-menu" class="checkout-btn">
+                Explore Our Menu
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="customer-footer">
+        <h2>☕ Cafe Bliss</h2>
+        <p>Fresh Coffee. Delicious Food. Happy Moments.</p>
+        <p>© 2026 Cafe Bliss. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

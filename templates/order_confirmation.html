@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | Cafe Bliss</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="cart-page">
+
+    <nav class="customer-navbar">
+        <a href="/" class="customer-logo">☕ Cafe Bliss</a>
+        <div class="customer-nav-links">
+            <a href="/">Home</a>
+            <a href="/customer-menu">Our Menu</a>
+        </div>
+    </nav>
+
+    <main class="confirmation-container">
+
+        <div class="confirmation-card">
+
+            <div class="confirmation-icon">✓</div>
+
+            <h1>Order Placed Successfully!</h1>
+
+            <p class="confirmation-message">
+                Thank you, {{ order.customer_name }}!
+                Your order has been received by Cafe Bliss.
+            </p>
+
+            <div class="confirmation-details">
+
+                <div>
+                    <span>Order Number</span>
+                    <strong>#{{ order.order_id }}</strong>
+                </div>
+
+                <div>
+                    <span>Order Date</span>
+                    <strong>
+                        {{ order.order_date.strftime('%d %b %Y, %I:%M %p') if order.order_date else '-' }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Order Type</span>
+                    <strong>{{ order.order_type }}</strong>
+                </div>
+
+                <div>
+                    <span>Order Status</span>
+                    <strong>{{ order.status }}</strong>
+                </div>
+
+                <div class="confirmation-amount">
+                    <span>Total Paid / Due</span>
+                    <strong>
+                        ₹{{ "%.2f"|format(order.total_amount|float) }}
+                    </strong>
+                </div>
+
+            </div>
+
+            <p class="payment-note">
+                Payment is not processed online in this version.
+                Please pay at the cafe.
+            </p>
+
+            <a href="/customer-menu" class="checkout-btn">
+                Order More
+            </a>
+
+            <a href="/" class="confirmation-home">
+                Back to Home
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="customer-footer">
+        <h2>☕ Cafe Bliss</h2>
+        <p>Fresh Coffee. Delicious Food. Happy Moments.</p>
+        <p>© 2026 Cafe Bliss. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
